@@ -1,0 +1,201 @@
+:root {
+  --bg-white: #ffffff;
+  --primary-color: #3b3f58;
+  --accent-color: #7e57c2;
+  --radius-lg: 16px;
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+}
+
+.section-wrapper {
+  position: relative;
+  width: 260px;
+  margin: 40px auto;
+  overflow: visible;
+  border-radius: var(--radius-lg);
+  background: var(--bg-white);
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 260px;
+  margin: 40px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-window {
+  width: 260px;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.carousal {
+  width: 260px;
+  flex-shrink: 0;
+  height: 240px;
+  background: linear-gradient(145deg, #e8eaf6, #f3e5f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #3b3f58;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 4px rgba(126, 87, 194, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.carousal:hover {
+  transform: scale(1.02);
+  box-shadow: inset 0 0 0 4px var(--accent-color);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  transition: var(--transition);
+}
+.arrow:hover { background: #5e35b1; }
+.arrow.left { left: -50px; }
+.arrow.right { right: -50px; }
+
+/* Modals */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: var(--bg-white);
+  margin: 8% auto;
+  padding: 24px;
+  width: 90%;
+  max-width: 500px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal .close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--primary-color);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== CARD DECK ===== */
+.card-deck {
+  position: relative;
+  width: 220px;
+  height: 300px;
+  margin: 40px auto;
+  perspective: 1000px;
+}
+
+/* Individual Card */
+.deck-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.5s ease, opacity 0.4s ease;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+/* Inner wrapper for flip */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.card-front {
+  background-size: cover;
+  background-position: center;
+}
+.card-back {
+  background: #fff;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+
+/* Hover flip */
+.deck-card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Back image & stats */
+.card-back-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.card-stats {
+  font-size: 0.95rem;
+  color: #333;
+  text-align: center;
+}
+
+/* Slide-away */
+.deck-card.removed-left  { transform: translateX(-150%) rotate(-10deg); opacity: 0; z-index: 0; }
+.deck-card.removed-right { transform: translateX(150%) rotate(10deg); opacity: 0; z-index: 0; }
+
+/* Flip-back state used by TS */
+.deck-card.flip-back .card-inner { transform: rotateY(0deg); }
+
+/* Prevent clicks mid-animation */
+.deck-card.animating { pointer-events: none; }
+
